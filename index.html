@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Intelligent Personal Finance Manager</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <h1>Intelligent Personal Finance Manager for Students</h1>
+        <nav>
+            <ul>
+                <li><a href="#" onclick="showSection('dashboard')">Dashboard</a></li>
+                <li><a href="#" onclick="showSection('expenses')">Add Expense</a></li>
+                <li><a href="#" onclick="showSection('goals')">Goals</a></li>
+                <li><a href="#" onclick="showSection('analytics')">Analytics</a></li>
+                <li><a href="#" onclick="showSection('alerts')">Alerts</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main>
+        <section id="dashboard" class="section active">
+            <h2>Dashboard</h2>
+            <div id="budget-summary">
+                <h3>Budget Summary</h3>
+                <p>Total Budget: $<span id="total-budget">0</span></p>
+                <p>Total Spent: $<span id="total-spent">0</span></p>
+                <p>Remaining: $<span id="remaining">0</span></p>
+            </div>
+            <div id="recent-expenses">
+                <h3>Recent Expenses</h3>
+                <ul id="expense-list"></ul>
+            </div>
+        </section>
+        <section id="expenses" class="section">
+            <h2>Add Expense</h2>
+            <form id="expense-form">
+                <label for="description">Description:</label>
+                <input type="text" id="description" required>
+                <label for="amount">Amount:</label>
+                <input type="number" id="amount" step="0.01" required>
+                <button type="submit">Add Expense</button>
+            </form>
+            <div id="categorized-expense"></div>
+        </section>
+        <section id="goals" class="section">
+            <h2>Financial Goals</h2>
+            <form id="goal-form">
+                <label for="goal-name">Goal Name:</label>
+                <input type="text" id="goal-name" required>
+                <label for="goal-amount">Target Amount:</label>
+                <input type="number" id="goal-amount" step="0.01" required>
+                <label for="goal-deadline">Deadline:</label>
+                <input type="date" id="goal-deadline" required>
+                <button type="submit">Set Goal</button>
+            </form>
+            <div id="goals-list"></div>
+        </section>
+        <section id="analytics" class="section">
+            <h2>Predictive Analytics</h2>
+            <div id="spending-trends"></div>
+            <div id="budget-optimization"></div>
+            <canvas id="analytics-chart" width="400" height="200"></canvas>
+        </section>
+        <section id="alerts" class="section">
+            <h2>Alerts</h2>
+            <div id="alert-list"></div>
+        </section>
+    </main>
+    <script src="script.js"></script>
+</body>
+</html>
